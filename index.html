@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ============ SEO — replace [Your Name] and the URL ============ -->
+  <title>[Your Name] | MySQL &amp; PostgreSQL Database Administrator</title>
+  <meta name="description" content="Freelance MySQL and PostgreSQL Database Administrator. Performance tuning, backup and disaster recovery, migrations, security hardening, and ongoing database support.">
+  <meta name="keywords" content="MySQL DBA, PostgreSQL DBA, database administrator, freelance DBA, query optimization, database migration, backup and recovery, database security">
+  <meta name="author" content="[Your Name]">
+  <link rel="canonical" href="https://your-domain.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="[Your Name] | MySQL &amp; PostgreSQL Database Administrator">
+  <meta property="og:description" content="I help businesses build secure, reliable, high-performing databases that scale.">
+  <meta property="og:url" content="https://your-domain.com/">
+  <meta property="og:image" content="https://your-domain.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b1f3a">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+
+  <!-- Structured data for search engines — update with your details -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "[Your Name]",
+    "jobTitle": "MySQL & PostgreSQL Database Administrator",
+    "url": "https://your-domain.com/",
+    "sameAs": [
+      "https://www.linkedin.com/in/your-profile",
+      "https://github.com/your-username",
+      "https://www.upwork.com/freelancers/your-profile"
+    ],
+    "knowsAbout": ["MySQL", "PostgreSQL", "Database Administration", "Query Optimization", "Backup and Recovery", "Database Security", "Data Migration"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary">
+      <a href="#top" class="brand" aria-label="[Your Name] — back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><ellipse cx="12" cy="5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </span>
+        <span class="brand-name">[Your Name]</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact" class="btn btn-sm btn-primary">Hire Me</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===================== 1. HERO ===================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Available for freelance projects</p>
+          <h1 id="hero-title">
+            <span class="hero-name">[Your Name]</span>
+            <span class="hero-role">MySQL &amp; PostgreSQL Database Administrator</span>
+          </h1>
+          <p class="hero-lede">I help businesses build secure, reliable, high-performing databases that scale.</p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+            <!-- Replace with the path to your real resume PDF -->
+            <a href="assets/resume-placeholder.pdf" class="btn btn-link" download>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download Resume
+            </a>
+          </div>
+          <ul class="hero-tags" aria-label="Core technologies">
+            <li>PostgreSQL</li><li>MySQL</li><li>Linux</li><li>Docker</li><li>Backup &amp; DR</li>
+          </ul>
+        </div>
+
+        <!-- Decorative terminal card — sample output, not a real client result -->
+        <figure class="terminal reveal" aria-label="Sample query tuning output">
+          <div class="terminal-bar" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <p>psql — reporting_db</p>
+          </div>
+<pre class="terminal-body"><code><span class="t-prompt">reporting_db=#</span> EXPLAIN ANALYZE
+  SELECT region, SUM(total)
+  FROM orders WHERE created_at &gt;= now() - interval '30 days'
+  GROUP BY region;
+
+<span class="t-muted">-- before</span>
+<span class="t-bad">Seq Scan on orders  (rows=4.2M)</span>
+<span class="t-bad">Execution Time: 8,412 ms</span>
+
+<span class="t-muted">-- after: composite index + rewritten aggregate</span>
+<span class="t-good">Index Only Scan using idx_orders_created_region</span>
+<span class="t-good">Execution Time: 196 ms</span></code></pre>
+          <figcaption>Illustrative example output</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== 2. ABOUT ===================== -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="reveal">
+          <p class="section-kicker">About Me</p>
+          <h2 id="about-title" class="section-title">Databases your business can depend on</h2>
+        </div>
+        <div class="about-copy reveal">
+          <p>
+            I'm a database administrator specializing in <strong>MySQL</strong> and <strong>PostgreSQL</strong>.
+            I administer, optimize, secure, migrate, back up, and troubleshoot the databases that keep
+            applications running and teams productive.
+          </p>
+          <p>
+            My work starts with understanding what the business needs from its data — uptime, speed,
+            compliance, or room to grow — and ends with a system that is measurably better and fully
+            documented. I focus on <strong>reliability</strong>, <strong>data integrity</strong>, and
+            <strong>performance</strong>, and I never make a production change without a tested rollback plan.
+          </p>
+          <p>
+            Clients work with me because I communicate clearly: you'll always know what I'm changing,
+            why it matters, and what the results are — in plain language, with the technical detail
+            available when your engineers want it.
+          </p>
+
+          <!-- Replace these placeholders with real, verifiable facts -->
+          <dl class="stats">
+            <div><dt>[X]+</dt><dd>Years of experience <span class="ph">(placeholder)</span></dd></div>
+            <div><dt>[X]+</dt><dd>Databases managed <span class="ph">(placeholder)</span></dd></div>
+            <div><dt>[Cert]</dt><dd>Certification <span class="ph">(placeholder)</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. CORE SKILLS ===================== -->
+    <section id="skills" class="section section-alt" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">Core Skills</p>
+          <h2 id="skills-title" class="section-title">End-to-end database expertise</h2>
+          <p class="section-sub">From day-to-day administration to performance, recovery, and security — the full lifecycle of a production database.</p>
+        </header>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+            </div>
+            <h3>Database Administration</h3>
+            <ul class="badges">
+              <li>MySQL</li><li>PostgreSQL</li><li>User &amp; role management</li><li>Schema management</li><li>Replication</li><li>High availability</li><li>Database upgrades</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+            </div>
+            <h3>Performance Optimization</h3>
+            <ul class="badges">
+              <li>Query analysis</li><li>EXPLAIN plans</li><li>Indexing</li><li>Slow-query optimization</li><li>Connection management</li><li>Monitoring</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 3"/></svg>
+            </div>
+            <h3>Backup &amp; Recovery</h3>
+            <ul class="badges">
+              <li>Logical backups</li><li>Physical backups</li><li>Point-in-time recovery</li><li>Disaster-recovery planning</li><li>Restore testing</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Security</h3>
+            <ul class="badges">
+              <li>Least-privilege access</li><li>Encryption</li><li>Auditing</li><li>Secure configuration</li><li>Vulnerability remediation</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/></svg>
+            </div>
+            <h3>Data Engineering Support</h3>
+            <ul class="badges">
+              <li>SQL development</li><li>ETL support</li><li>Data migration</li><li>Data validation</li><li>Reporting-ready datasets</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+            </div>
+            <h3>Tools</h3>
+            <ul class="badges">
+              <li>pgAdmin</li><li>MySQL Workbench</li><li>pg_dump</li><li>pg_restore</li><li>mysqldump</li><li>Docker</li><li>Linux</li><li>Git</li><li>Monitoring tools</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. FEATURED PROJECTS ===================== -->
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">Featured Projects</p>
+          <h2 id="projects-title" class="section-title">Problems solved, results measured</h2>
+          <p class="section-sub">
+            Representative projects showing how I approach common database challenges.
+            <span class="note">Metrics shown are sample figures — replace them with results from your own work or lab environments.</span>
+          </p>
+        </header>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-tag tag-pg">PostgreSQL</span>
+              <div class="metric" aria-label="Sample outcome: 70 percent faster average query time">
+                <span class="metric-value">−70%</span>
+                <span class="metric-label">avg. query time<sup>*</sup></span>
+              </div>
+            </div>
+            <h3>PostgreSQL Performance Optimization</h3>
+            <p>
+              A reporting database had slowed to the point where dashboards timed out during business hours.
+              I reviewed query plans for the heaviest workloads, redesigned the indexing strategy, and rewrote
+              inefficient SQL to cut I/O and planning overhead.
+            </p>
+            <h4>What I Delivered</h4>
+            <ul class="check-list">
+              <li>Workload analysis using <code>pg_stat_statements</code> and <code>EXPLAIN ANALYZE</code></li>
+              <li>Composite and partial indexes; removal of unused, redundant indexes</li>
+              <li>Rewritten queries and tuned memory / autovacuum settings</li>
+              <li>Before-and-after benchmark report with recommendations</li>
+            </ul>
+            <p class="impact"><strong>Business Impact:</strong> Reports load in seconds instead of minutes, analysts stop waiting on data, and the existing server handles more load — postponing a costly hardware upgrade.</p>
+            <ul class="tech" aria-label="Technologies used">
+              <li>PostgreSQL</li><li>pg_stat_statements</li><li>EXPLAIN</li><li>SQL</li>
+            </ul>
+            <div class="project-links">
+              <a href="#" class="link-arrow" data-placeholder>Case study / repo</a>
+              <a href="#" class="link-arrow" data-placeholder>Demo</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-tag tag-my">MySQL</span>
+              <div class="metric" aria-label="Sample outcome: recovery point objective of 15 minutes">
+                <span class="metric-value">15 min</span>
+                <span class="metric-label">RPO achieved<sup>*</sup></span>
+              </div>
+            </div>
+            <h3>MySQL Backup &amp; Disaster Recovery Solution</h3>
+            <p>
+              A production MySQL environment relied on ad-hoc, untested backups. I designed an automated
+              backup system with clear retention, verified restore procedures, and a documented
+              disaster-recovery plan the team can follow under pressure.
+            </p>
+            <h4>What I Delivered</h4>
+            <ul class="check-list">
+              <li>Automated full + incremental backups with binary-log archiving</li>
+              <li>Retention policy (daily / weekly / monthly) with off-site storage</li>
+              <li>Scheduled restore tests and point-in-time recovery runbook</li>
+              <li>Disaster-recovery documentation with defined RPO / RTO</li>
+            </ul>
+            <p class="impact"><strong>Business Impact:</strong> Data loss risk drops from "unknown" to a defined, tested limit, and the team can recover from failure in a predictable timeframe instead of guessing.</p>
+            <ul class="tech" aria-label="Technologies used">
+              <li>MySQL</li><li>mysqldump</li><li>Percona XtraBackup</li><li>Bash</li><li>cron</li>
+            </ul>
+            <div class="project-links">
+              <a href="#" class="link-arrow" data-placeholder>Case study / repo</a>
+              <a href="#" class="link-arrow" data-placeholder>Runbook sample</a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-tag tag-mig">Migration</span>
+              <div class="metric" aria-label="Sample outcome: 100 percent row-count validation">
+                <span class="metric-value">100%</span>
+                <span class="metric-label">rows validated<sup>*</sup></span>
+              </div>
+            </div>
+            <h3>Database Migration Project</h3>
+            <p>
+              Migrated a legacy database to PostgreSQL, converting the schema, moving data safely, and
+              planning cut-over to minimize downtime — followed by performance checks to confirm the new
+              system met or beat the old one.
+            </p>
+            <h4>What I Delivered</h4>
+            <ul class="check-list">
+              <li>Schema conversion: data types, constraints, sequences, and views</li>
+              <li>Repeatable migration scripts with row-count and checksum validation</li>
+              <li>Downtime plan with rehearsal, cut-over checklist, and rollback path</li>
+              <li>Post-migration query performance review and tuning</li>
+            </ul>
+            <p class="impact"><strong>Business Impact:</strong> The business moves onto a modern, supported platform with no data loss, minimal disruption to users, and confidence that every record arrived intact.</p>
+            <ul class="tech" aria-label="Technologies used">
+              <li>PostgreSQL</li><li>MySQL</li><li>pgloader</li><li>SQL</li><li>Docker</li>
+            </ul>
+            <div class="project-links">
+              <a href="#" class="link-arrow" data-placeholder>Case study / repo</a>
+              <a href="#" class="link-arrow" data-placeholder>Demo</a>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card reveal">
+            <div class="project-top">
+              <span class="project-tag tag-sec">Security</span>
+              <div class="metric" aria-label="Sample outcome: shared superuser accounts reduced to zero">
+                <span class="metric-value">0</span>
+                <span class="metric-label">shared superusers<sup>*</sup></span>
+              </div>
+            </div>
+            <h3>Database Security Hardening</h3>
+            <p>
+              Applications and staff were connecting with shared, over-privileged accounts. I introduced
+              role-based access, removed excess privileges, secured credential handling, and enabled
+              audit logging to make access accountable.
+            </p>
+            <h4>What I Delivered</h4>
+            <ul class="check-list">
+              <li>Role-based access control with least-privilege permission model</li>
+              <li>Credential rotation and removal of hard-coded passwords</li>
+              <li>Audit logging for logins, DDL, and privileged operations</li>
+              <li>Hardened configuration: TLS, network rules, secure defaults</li>
+            </ul>
+            <p class="impact"><strong>Business Impact:</strong> A smaller attack surface, a clear record of who accessed what, and a stronger position for customer security reviews and compliance audits.</p>
+            <ul class="tech" aria-label="Technologies used">
+              <li>PostgreSQL</li><li>MySQL</li><li>pgAudit</li><li>TLS</li><li>Linux</li>
+            </ul>
+            <div class="project-links">
+              <a href="#" class="link-arrow" data-placeholder>Case study / repo</a>
+              <a href="#" class="link-arrow" data-placeholder>Checklist sample</a>
+            </div>
+          </article>
+        </div>
+        <p class="footnote reveal"><sup>*</sup> Sample metrics for illustration. Replace with your own measured results.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 5. SERVICES ===================== -->
+    <section id="services" class="section section-dark" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">Services</p>
+          <h2 id="services-title" class="section-title">How I can help your team</h2>
+          <p class="section-sub">Available for one-off projects, fixed-scope engagements, or ongoing monthly support.</p>
+        </header>
+
+        <ul class="services-grid">
+          <li class="service reveal">
+            <h3>MySQL &amp; PostgreSQL Administration</h3>
+            <p>Installation, configuration, user management, replication, and routine operations handled properly.</p>
+          </li>
+          <li class="service reveal">
+            <h3>Performance Tuning</h3>
+            <p>Find and fix slow queries, missing indexes, and misconfigured servers so your app stays fast.</p>
+          </li>
+          <li class="service reveal">
+            <h3>Backup, Recovery &amp; DR Planning</h3>
+            <p>Automated, tested backups and a disaster-recovery plan you can actually execute.</p>
+          </li>
+          <li class="service reveal">
+            <h3>Migrations &amp; Upgrades</h3>
+            <p>Version upgrades and platform migrations with validation, rehearsal, and minimal downtime.</p>
+          </li>
+          <li class="service reveal">
+            <h3>Security Audits &amp; Access Control</h3>
+            <p>Review privileges, harden configuration, and set up role-based access and audit logging.</p>
+          </li>
+          <li class="service reveal">
+            <h3>SQL Development &amp; Troubleshooting</h3>
+            <p>Write, review, and debug complex queries, views, functions, and stored procedures.</p>
+          </li>
+          <li class="service reveal">
+            <h3>Monitoring &amp; Maintenance</h3>
+            <p>Health checks, alerting, vacuum/optimize routines, and capacity planning on a regular schedule.</p>
+          </li>
+          <li class="service service-cta reveal">
+            <h3>Not sure what you need?</h3>
+            <p>Describe the problem and I'll suggest a scoped first step.</p>
+            <a href="#contact" class="btn btn-primary btn-sm">Start a conversation</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 6. PROCESS / PROOF OF WORK ===================== -->
+    <section id="process" class="section" aria-labelledby="process-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">Technical Approach</p>
+          <h2 id="process-title" class="section-title">A clear, repeatable process</h2>
+          <p class="section-sub">Every engagement follows the same disciplined steps, so there are no surprises — for you or your data.</p>
+        </header>
+
+        <ol class="process">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Discover</h3>
+            <p>Understand your goals, workload, constraints, and what "success" means for the business.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>Assess</h3>
+            <p>Audit configuration, queries, backups, and access. Prioritize findings by risk and impact.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Implement</h3>
+            <p>Apply changes in small, reversible steps — staging first, with a rollback plan for production.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">04</span>
+            <h3>Test</h3>
+            <p>Benchmark before and after, verify data integrity, and run real restore tests.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">05</span>
+            <h3>Document</h3>
+            <p>Hand over runbooks, diagrams, and change notes your team can use without me.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">06</span>
+            <h3>Support</h3>
+            <p>Follow-up checks, monitoring, and ongoing help as your data and traffic grow.</p>
+          </li>
+        </ol>
+
+        <div class="commitments reveal">
+          <div class="commitment">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg>
+            <div>
+              <h3>Clear documentation</h3>
+              <p>Every change is written up: what, why, how to verify, and how to roll back.</p>
+            </div>
+          </div>
+          <div class="commitment">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M9 12l2 2 4-4"/></svg>
+            <div>
+              <h3>Tested recovery procedures</h3>
+              <p>A backup isn't real until it's restored. I prove recovery works before you need it.</p>
+            </div>
+          </div>
+          <div class="commitment">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+            <div>
+              <h3>Transparent progress updates</h3>
+              <p>Regular status updates in plain language, with findings and next steps.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. TESTIMONIALS ===================== -->
+    <section id="testimonials" class="section section-alt" aria-labelledby="testimonials-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker">Testimonials</p>
+          <h2 id="testimonials-title" class="section-title">What clients say</h2>
+        </header>
+
+        <div class="testimonials-grid">
+          <!-- PLACEHOLDER — replace with real client feedback -->
+          <figure class="testimonial reveal">
+            <span class="placeholder-badge">Placeholder testimonial</span>
+            <blockquote>
+              <p>"Our reporting queries went from timing out to returning in a couple of seconds. Every change was explained clearly and documented, so our developers understood exactly what was done and why."</p>
+            </blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">CN</span>
+              <span><strong>[Client Name]</strong><br><span class="muted">[Role], [Company] — via Upwork</span></span>
+            </figcaption>
+          </figure>
+
+          <!-- PLACEHOLDER — replace with real client feedback -->
+          <figure class="testimonial reveal">
+            <span class="placeholder-badge">Placeholder testimonial</span>
+            <blockquote>
+              <p>"We finally have backups we trust. The restore test and recovery runbook gave our team real peace of mind, and communication was excellent throughout the project."</p>
+            </blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">CN</span>
+              <span><strong>[Client Name]</strong><br><span class="muted">[Role], [Company] — via Freelancer.com</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 8. CONTACT ===================== -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <p class="section-kicker">Contact</p>
+          <h2 id="contact-title" class="section-title">Let's talk about your database</h2>
+          <p>
+            Tell me about your project — a slow query, an upcoming migration, or a backup plan you're
+            not sure about. I typically reply within <strong>[24 hours]</strong>.
+          </p>
+
+          <!-- Replace every href below with your real profile links -->
+          <ul class="contact-links">
+            <li>
+              <a href="mailto:you@example.com">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                <span>you@example.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+                <span>LinkedIn</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+                <span>GitHub</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.upwork.com/freelancers/your-profile" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>
+                <span>Upwork</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.freelancer.com/u/your-profile" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                <span>Freelancer.com</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!--
+          The form posts to Formspree by default. Replace YOUR_FORM_ID with your own ID
+          (see README). Until then, submitting opens the visitor's email client instead.
+        -->
+        <form class="contact-form reveal" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+          <div class="field">
+            <label for="name">Name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+            <p class="field-error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="field-error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="details">Project Details <span aria-hidden="true">*</span></label>
+            <textarea id="details" name="details" rows="5" required minlength="20"
+              placeholder="e.g. PostgreSQL 13 → 16 upgrade, ~200 GB, need minimal downtime"
+              aria-describedby="details-error"></textarea>
+            <p class="field-error" id="details-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="budget">Budget / Timeline</label>
+            <input id="budget" name="budget" type="text" placeholder="e.g. $500–1,000, within 2 weeks">
+          </div>
+          <!-- Honeypot field to reduce spam; hidden from people -->
+          <div class="hp" aria-hidden="true">
+            <label for="company_website">Leave this empty</label>
+            <input id="company_website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 9. FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Available for freelance MySQL and PostgreSQL database administration projects.</p>
+      <p class="muted">&copy; <span id="year">2026</span> [Your Name]. All rights reserved.</p>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
